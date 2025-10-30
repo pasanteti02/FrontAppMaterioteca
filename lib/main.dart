@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:materioteca/screen/login.dart";
-import "package:materioteca/screen/home_page.dart"; // Asegúrate de tener este archivo
+// Puedes dejar el import del home si lo necesitas en otro lado, pero no es necesario aquí
+// import "package:materioteca/screen/home_page.dart";
 
 void main() {
   runApp(const MyApp());
@@ -11,40 +12,17 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Esta es la versión simple sin Provider
     return MaterialApp(
       title: "Materioteca",
-      debugShowCheckedModeBanner: false, // Desactiva el banner DEBUG
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
         primarySwatch: Colors.blue,
       ),
       initialRoute: "/login",
       routes: {
         "/login": (context) => const LoginScreen(),
-        "/home": (context) => const HomePage(),
+        // IMPORTANTe: NO declares "/home" aquí, porque requiere argumentos
       },
     );
-
-    // ----------------------------
-    // Si luego quieres habilitar Provider, reemplaza lo anterior por esto:
-    /*
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => VersionProvider()),
-      ],
-      child: MaterialApp(
-        title: "Materioteca",
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          primarySwatch: Colors.blue,
-        ),
-        initialRoute: "/login",
-        routes: {
-          "/login": (context) => const LoginScreen(),
-          "/home": (context) => const HomePage(),
-        },
-      ),
-    );
-    */
   }
 }

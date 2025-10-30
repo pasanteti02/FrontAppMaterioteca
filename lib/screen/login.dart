@@ -1,4 +1,7 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import '/global.dart';
 import 'home_page.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -14,18 +17,117 @@ class LoginScreenState extends State<LoginScreen> {
   bool iconoContrasena = true;
   bool cargando = false;
 
+  Future<bool> _esAdmin(String userCode) async {
+    try {
+      // GET http://10.11.0.14:8090/ServiceMaterioteca/api/users/{userCode}
+      final uri = Uri.parse(
+          "$urlG/ServiceMaterioteca/api/users/${Uri.encodeComponent(userCode)}");
+      final r = await http.get(uri);
+
+      if (r.statusCode == 200) return true;   // existe en tabla => admin
+      if (r.statusCode == 404) return false;  // no existe => solo lectura
+
+      // Cualquier otro código lo tratamos como solo lectura, mostrando aviso:
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            "No se pudo verificar permisos (HTTP ${r.statusCode}). Entrando como solo lectura.",
+          ),
+          backgroundColor: Colors.orange,
+        ),
+      );
+      return false;
+    } catch (e) {
+      // Falla de red: solo lectura
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text("No se pudo verificar permisos: $e. Solo lectura."),
+          backgroundColor: Colors.orange,
+        ),
+      );
+      return false;
+    }
+  }
+
   Future<void> login() async {
+    final usuario = txtUsuario.text.trim();
+    final clave = txtContrasena.text;
+
+    if (usuario.isEmpty || clave.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Ingresa usuario y contraseña."),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
     setState(() => cargando = true);
 
-    await Future.delayed(const Duration(seconds: 2));
+    try {
+      final url = Uri.parse("$urlG/WsCondicionesCIC/api/Login");
 
-    setState(() => cargando = false);
+      final response = await http.post(
+        url,
+        headers: {"Content-Type": "application/json"},
+        body: jsonEncode({"Usuario": usuario, "Clave": clave}),
+      );
 
-    if (!mounted) return;
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => const HomePage()),
-    );
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+
+        if (data["Detalle"] == "CORRECTO") {
+          // 1) Guardar código global (como pediste)
+          numeroPersonalGlobal = usuario;
+
+          // 2) Verificar si es admin contra la API /users/{usuario}
+          final canEdit = await _esAdmin(usuario);
+
+          if (!mounted) return;
+          // 3) Navegar pasando el permiso a HomePage
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (_) => HomePage(
+                canEdit: canEdit,
+                userCode: usuario,
+              ),
+            ),
+          );
+        } else {
+          if (!mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                (data["Detalle"] ?? "Credenciales incorrectas").toString(),
+              ),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
+      } else {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              "Error ${response.statusCode}: no se pudo iniciar sesión.",
+            ),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Error de conexión. Intente nuevamente."),
+          backgroundColor: Colors.red,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => cargando = false);
+    }
   }
 
   @override
@@ -33,7 +135,7 @@ class LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          // Imagen de fondo con BoxFit.cover
+          // Imagen de fondo
           Container(
             decoration: const BoxDecoration(
               image: DecorationImage(
@@ -42,23 +144,21 @@ class LoginScreenState extends State<LoginScreen> {
               ),
             ),
           ),
-
-          // Capa de degradado oscuro para resaltar los inputs
+          // Degradado
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
                   Colors.black.withOpacity(0.5),
                   Colors.black.withOpacity(0.3),
-                  Colors.black.withOpacity(0.5)
+                  Colors.black.withOpacity(0.5),
                 ],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
               ),
             ),
           ),
-
-          // Contenido central
+          // Card central
           Center(
             child: SingleChildScrollView(
               child: Container(
@@ -67,9 +167,7 @@ class LoginScreenState extends State<LoginScreen> {
                 decoration: BoxDecoration(
                   color: Colors.white.withOpacity(0.2),
                   borderRadius: BorderRadius.circular(20.0),
-                  border: Border.all(
-                    color: Colors.white.withOpacity(0.3),
-                  ),
+                  border: Border.all(color: Colors.white.withOpacity(0.3)),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.3),
@@ -94,10 +192,7 @@ class LoginScreenState extends State<LoginScreen> {
                     const Text(
                       "Gestión de materiales y especificaciones",
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.white70,
-                      ),
+                      style: TextStyle(fontSize: 16, color: Colors.white70),
                     ),
                     const SizedBox(height: 30),
 
@@ -124,9 +219,7 @@ class LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: 30),
 
                     cargando
-                        ? const CircularProgressIndicator(
-                            color: Colors.white,
-                          )
+                        ? const CircularProgressIndicator(color: Colors.white)
                         : SizedBox(
                             width: double.infinity,
                             child: ElevatedButton(
@@ -134,7 +227,8 @@ class LoginScreenState extends State<LoginScreen> {
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Colors.blueAccent,
                                 padding: const EdgeInsets.symmetric(
-                                    vertical: 16.0),
+                                  vertical: 16.0,
+                                ),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12.0),
                                 ),
@@ -143,7 +237,9 @@ class LoginScreenState extends State<LoginScreen> {
                               child: const Text(
                                 "Ingresar",
                                 style: TextStyle(
-                                    fontSize: 18.0, color: Colors.white),
+                                  fontSize: 18.0,
+                                  color: Colors.white,
+                                ),
                               ),
                             ),
                           ),
