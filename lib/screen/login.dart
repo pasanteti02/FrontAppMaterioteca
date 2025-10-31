@@ -19,9 +19,9 @@ class LoginScreenState extends State<LoginScreen> {
 
   Future<bool> _esAdmin(String userCode) async {
     try {
-      // GET http://10.11.0.14:8090/ServiceMaterioteca/api/users/{userCode}
+
       final uri = Uri.parse(
-          "$urlG/ServiceMaterioteca/api/users/${Uri.encodeComponent(userCode)}");
+          "$urlService/ServiceMaterioteca/api/users/${Uri.encodeComponent(userCode)}");
       final r = await http.get(uri);
 
       if (r.statusCode == 200) return true;   // existe en tabla => admin

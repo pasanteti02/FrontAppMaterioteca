@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import '/global.dart';
+import '../global.dart';
+
 
 class UserDto {
   final String usuarioCode;
@@ -13,7 +14,7 @@ class UserDto {
 }
 
 class UsersService {
-  final String base = "$urlG/ServiceMaterioteca/api/users";
+  final String base = "$urlService/ServiceMaterioteca/api/users";
 
   Future<List<UserDto>> getAll() async {
     final r = await http.get(Uri.parse(base));

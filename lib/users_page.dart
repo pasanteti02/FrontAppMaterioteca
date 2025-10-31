@@ -64,7 +64,7 @@ class _UsersPageState extends State<UsersPage> {
       _snack("Creado correctamente.");
       await _reload();
     } catch (e) {
-      _snack(e.toString(), Colors.red);
+      //_snack(e.toString(), Colors.red);
     } finally {
       setState(() => _busy = false);
     }
@@ -103,7 +103,7 @@ class _UsersPageState extends State<UsersPage> {
       _snack("Actualizado correctamente.");
       await _reload();
     } catch (e) {
-      _snack(e.toString(), Colors.red);
+    //  _snack(e.toString(), Colors.red);
     } finally {
       setState(() => _busy = false);
     }
@@ -134,7 +134,7 @@ class _UsersPageState extends State<UsersPage> {
       _snack("Eliminado correctamente.");
       await _reload();
     } catch (e) {
-      _snack(e.toString(), Colors.red);
+     // _snack(e.toString(), Colors.red);
     } finally {
       setState(() => _busy = false);
     }

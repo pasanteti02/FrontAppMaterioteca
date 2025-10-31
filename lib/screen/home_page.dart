@@ -9,6 +9,7 @@ import 'package:pdf/widgets.dart' as pw;
 
 import 'qr_scan_page.dart';
 import '../users_page.dart'; // <<< NUEVO: pantalla de Administradores
+import 'package:materioteca/global.dart';
 
 /// =========================
 /// Modelo Materioteca
@@ -76,60 +77,60 @@ class Materioteca {
   });
 
   factory Materioteca.fromJson(Map<String, dynamic> json) => Materioteca(
-        ambito: json['ambito'] ?? '',
-        norma: json['norma'] ?? '',
-        categoria: json['categoria'] ?? '',
-        uso: json['uso'] ?? '',
-        componente: json['componente'] ?? '',
-        categoriaMp: json['categoriaMp'] ?? '',
-        proveedor: json['proveedor'] ?? '',
-        codigo: json['codigo'] ?? '',
-        nombre: json['nombre'] ?? '',
-        umb: json['umb'] ?? '',
-        composicion: json['composicion'] ?? '',
-        ensayo: json['ensayo'] ?? '',
-        normaRefencial: json['normaRefencial'] ?? '',
-        anio: json['anio'] ?? '',
-        unidad: json['unidad'] ?? '',
-        requisito: json['requisito'] ?? '',
-        observaciones: json['observaciones'] ?? '',
-        aplicaCertificado: json['aplicaCertificado'] ?? '',
-        manual: json['manual'] ?? '',
-        herramientas: json['herramientas'] ?? '',
-        normaDisponible: json['normaDisponible'] ?? '',
-        planControl: json['planControl'] ?? '',
-        fecha: json['fecha'] ?? '',
-        requisitoFicha: json['requisitoFicha'] ?? '',
-        estatus: json['estatus'] ?? '',
-      );
+    ambito: json['ambito'] ?? '',
+    norma: json['norma'] ?? '',
+    categoria: json['categoria'] ?? '',
+    uso: json['uso'] ?? '',
+    componente: json['componente'] ?? '',
+    categoriaMp: json['categoriaMp'] ?? '',
+    proveedor: json['proveedor'] ?? '',
+    codigo: json['codigo'] ?? '',
+    nombre: json['nombre'] ?? '',
+    umb: json['umb'] ?? '',
+    composicion: json['composicion'] ?? '',
+    ensayo: json['ensayo'] ?? '',
+    normaRefencial: json['normaRefencial'] ?? '',
+    anio: json['anio'] ?? '',
+    unidad: json['unidad'] ?? '',
+    requisito: json['requisito'] ?? '',
+    observaciones: json['observaciones'] ?? '',
+    aplicaCertificado: json['aplicaCertificado'] ?? '',
+    manual: json['manual'] ?? '',
+    herramientas: json['herramientas'] ?? '',
+    normaDisponible: json['normaDisponible'] ?? '',
+    planControl: json['planControl'] ?? '',
+    fecha: json['fecha'] ?? '',
+    requisitoFicha: json['requisitoFicha'] ?? '',
+    estatus: json['estatus'] ?? '',
+  );
 
   Map<String, dynamic> toJson() => {
-        'ambito': ambito,
-        'norma': norma,
-        'categoria': categoria,
-        'uso': uso,
-        'componente': componente,
-        'categoriaMp': categoriaMp,
-        'proveedor': proveedor,
-        'codigo': codigo,
-        'nombre': nombre,
-        'umb': umb,
-        'composicion': composicion,
-        'ensayo': ensayo,
-        'normaRefencial': normaRefencial,
-        'anio': anio,
-        'unidad': unidad,
-        'requisito': requisito,
-        'observaciones': observaciones,
-        'aplicaCertificado': aplicaCertificado,
-        'manual': manual,
-        'herramientas': herramientas,
-        'normaDisponible': normaDisponible,
-        'planControl': planControl,
-        'fecha': fecha,
-        'requisitoFicha': requisitoFicha,
-        'estatus': estatus,
-      };
+    'ambito': ambito,
+    'norma': norma,
+    'categoria': categoria,
+    'uso': uso,
+    'componente': componente,
+    'categoriaMp': categoriaMp,
+    'proveedor': proveedor,
+    'codigo': codigo,
+    'nombre': nombre,
+    'umb': umb,
+    'composicion': composicion,
+    'ensayo': ensayo,
+    'normaRefencial': normaRefencial,
+    'anio': anio,
+    'unidad': unidad,
+    'requisito': requisito,
+    'observaciones': observaciones,
+    'aplicaCertificado': aplicaCertificado,
+    'manual': manual,
+    'herramientas': herramientas,
+    'normaDisponible': normaDisponible,
+    'planControl': planControl,
+    'fecha': fecha,
+    'requisitoFicha': requisitoFicha,
+    'estatus': estatus,
+  };
 }
 
 /// =========================
@@ -147,8 +148,8 @@ class RefItem {
     final id = rawId is int
         ? rawId
         : rawId is num
-            ? rawId.toInt()
-            : int.tryParse(rawId?.toString() ?? '');
+        ? rawId.toInt()
+        : int.tryParse(rawId?.toString() ?? '');
 
     if (id == null) {
       throw FormatException('Id inválido en RefItem: $rawId');
@@ -161,8 +162,9 @@ class RefItem {
 }
 
 class RefApi {
-  final String baseApi; // ej. http://10.11.0.4:8090/ServiceMaterioteca/api/catalogos
-  final String resource; // ej. "ambito"
+  final String
+  baseApi; 
+  final String resource; 
   RefApi({required this.baseApi, required this.resource});
 
   Uri _u([String extra = '']) =>
@@ -331,28 +333,28 @@ class _GenericCrudPageState extends State<GenericCrudPage> {
       body: loading
           ? const Center(child: CircularProgressIndicator())
           : items.isEmpty
-              ? const Center(child: Text('Sin registros'))
-              : ListView.builder(
-                  itemCount: items.length,
-                  itemBuilder: (_, i) {
-                    final it = items[i];
-                    return Card(
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
-                      child: ListTile(
-                        title: Text(it.descripcion),
-                        subtitle: Text('ID: ${it.id}'),
-                        onTap: () => _showEditor(item: it),
-                        trailing: IconButton(
-                          icon: const Icon(Icons.delete, color: Colors.red),
-                          onPressed: () => _confirmDelete(it),
-                        ),
-                      ),
-                    );
-                  },
-                ),
+          ? const Center(child: Text('Sin registros'))
+          : ListView.builder(
+              itemCount: items.length,
+              itemBuilder: (_, i) {
+                final it = items[i];
+                return Card(
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
+                  child: ListTile(
+                    title: Text(it.descripcion),
+                    subtitle: Text('ID: ${it.id}'),
+                    onTap: () => _showEditor(item: it),
+                    trailing: IconButton(
+                      icon: const Icon(Icons.delete, color: Colors.red),
+                      onPressed: () => _confirmDelete(it),
+                    ),
+                  ),
+                );
+              },
+            ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showEditor(),
         icon: const Icon(Icons.add),
@@ -377,97 +379,112 @@ class MateriotecaDetailPage extends StatelessWidget {
     this.onDelete,
   });
 
-  Future<void> _printItem() async {
-    final labelFormat =
-        PdfPageFormat(85 * PdfPageFormat.mm, 45 * PdfPageFormat.mm);
+Future<void> _printItem() async {
+  // Tamaño de la etiqueta: 70 mm (ancho) x 35 mm (alto)
+  final labelFormat = PdfPageFormat(
+    70 * PdfPageFormat.mm,
+    35 * PdfPageFormat.mm,
+  );
 
-    final pdf = pw.Document();
+  final pdf = pw.Document();
 
-    final navy = PdfColor.fromInt(0xFF0A2A66);
-    final white = PdfColors.white;
-    final red = PdfColors.red;
+  // Colores
+  final navy = PdfColor.fromInt(0xFF0A2A66);
+  final white = PdfColors.white;
+  final red = PdfColors.red;
 
-    final titleStyle = pw.TextStyle(
-      fontSize: 14,
-      fontWeight: pw.FontWeight.bold,
-      color: white,
-    );
-    final codigoStyle = pw.TextStyle(
-      fontSize: 14,
-      fontWeight: pw.FontWeight.bold,
-      color: red,
-    );
+  // Tipografías (más compactas para 35 mm de alto)
+  final titleStyle = pw.TextStyle(
+    fontSize: 11, // título/material
+    fontWeight: pw.FontWeight.bold,
+    color: white,
+  );
+  final codigoLabelStyle = pw.TextStyle(
+    fontSize: 9,
+    fontWeight: pw.FontWeight.bold,
+    color: white,
+  );
+  final codigoValueStyle = pw.TextStyle(
+    fontSize: 10,
+    fontWeight: pw.FontWeight.bold,
+    color: red,
+  );
 
-    final nombre = (item.nombre).toUpperCase();
+  // Normaliza nombre
+  final nombre = (item.nombre).toUpperCase();
 
-    pdf.addPage(
-      pw.Page(
-        pageFormat: labelFormat,
-        margin: pw.EdgeInsets.zero,
-        build: (_) {
-          return pw.Container(
-            color: navy,
-            padding: const pw.EdgeInsets.all(8),
-            child: pw.Row(
-              crossAxisAlignment: pw.CrossAxisAlignment.center,
-              children: [
-                pw.Container(
-                  width: 28 * PdfPageFormat.mm,
-                  height: 28 * PdfPageFormat.mm,
-                  decoration: pw.BoxDecoration(
-                    color: white,
-                    borderRadius: pw.BorderRadius.circular(3),
+  pdf.addPage(
+    pw.Page(
+      pageFormat: labelFormat,
+      margin: pw.EdgeInsets.zero,
+      build: (_) {
+        return pw.Container(
+          color: navy,
+          padding: const pw.EdgeInsets.all(6), // padding compacto
+          child: pw.Row(
+            crossAxisAlignment: pw.CrossAxisAlignment.center,
+            children: [
+              // QR
+              pw.Container(
+                width: 22 * PdfPageFormat.mm,
+                height: 22 * PdfPageFormat.mm,
+                decoration: pw.BoxDecoration(
+                  color: white,
+                  borderRadius: pw.BorderRadius.circular(3),
+                ),
+                padding: const pw.EdgeInsets.all(3),
+                child: pw.Center(
+                  child: pw.BarcodeWidget(
+                    barcode: pw.Barcode.qrCode(),
+                    data: item.codigo,
+                    width: double.infinity,
+                    height: double.infinity,
                   ),
-                  padding: const pw.EdgeInsets.all(4),
-                  child: pw.Center(
-                    child: pw.BarcodeWidget(
-                      barcode: pw.Barcode.qrCode(),
-                      data: item.codigo,
-                      width: double.infinity,
-                      height: double.infinity,
+                ),
+              ),
+              pw.SizedBox(width: 6),
+              // Texto
+              pw.Expanded(
+                child: pw.Column(
+                  mainAxisAlignment: pw.MainAxisAlignment.center,
+                  crossAxisAlignment: pw.CrossAxisAlignment.start,
+                  children: [
+                    // Nombre (máx 2 líneas)
+                    pw.Text(
+                      nombre,
+                      style: titleStyle,
+                      maxLines: 2,
+                      softWrap: true,
                     ),
-                  ),
-                ),
-                pw.SizedBox(width: 8),
-                pw.Expanded(
-                  child: pw.Column(
-                    mainAxisAlignment: pw.MainAxisAlignment.center,
-                    crossAxisAlignment: pw.CrossAxisAlignment.start,
-                    children: [
-                      pw.Text(
-                        nombre,
-                        style: titleStyle,
-                        maxLines: 2,
-                        softWrap: true,
+                    pw.SizedBox(height: 4),
+                    // Código
+                    pw.RichText(
+                      text: pw.TextSpan(
+                        children: [
+                          pw.TextSpan(
+                            text: 'CÓDIGO SAP: ',
+                            style: codigoLabelStyle,
+                          ),
+                          pw.TextSpan(
+                            text: item.codigo,
+                            style: codigoValueStyle,
+                          ),
+                        ],
                       ),
-                      pw.SizedBox(height: 6),
-                      pw.RichText(
-                        text: pw.TextSpan(
-                          children: [
-                            pw.TextSpan(
-                              text: 'Código SAP: ',
-                              style:
-                                  codigoStyle.copyWith(color: white),
-                            ),
-                            pw.TextSpan(
-                              text: item.codigo,
-                              style: codigoStyle,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          );
-        },
-      ),
-    );
+              ),
+            ],
+          ),
+        );
+      },
+    ),
+  );
 
-    await Printing.layoutPdf(onLayout: (format) async => pdf.save());
-  }
+  // Importante: en el diálogo de impresión, desactiva "ajustar a página" para respetar 70x35 mm.
+  await Printing.layoutPdf(onLayout: (format) async => pdf.save());
+}
 
   Widget _row(String label, String value) {
     return Padding(
@@ -592,14 +609,11 @@ class MateriotecaDetailPage extends StatelessWidget {
 /// HomePage (ACTUALIZADO con permisos)
 /// =========================
 class HomePage extends StatefulWidget {
-  final bool canEdit;   // <<< NUEVO
+  final bool canEdit; // <<< NUEVO
   final String userCode; // <<< NUEVO
 
-  const HomePage({
-    Key? key,
-    required this.canEdit,
-    required this.userCode,
-  }) : super(key: key);
+  const HomePage({Key? key, required this.canEdit, required this.userCode})
+    : super(key: key);
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -607,11 +621,9 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   // Materioteca endpoint
-  final String apiUrl =
-      'http://10.11.0.4:8090/ServiceMaterioteca/api/materioteca';
+  final String apiUrl = '$urlService/ServiceMaterioteca/api/materioteca';
   // Base API para catálogos
-  static const String baseApi =
-      'http://10.11.0.4:8090/ServiceMaterioteca/api/catalogos';
+  static  String baseApi ='$urlService/ServiceMaterioteca/api/catalogos';
 
   // RefApi por cada catálogo
   final _apiAmbito = RefApi(baseApi: baseApi, resource: 'ambito');
@@ -661,24 +673,29 @@ class _HomePageState extends State<HomePage> {
       }
     }
 
-    List<RefItem> _fromStrings(List<String> opts) =>
-        List<RefItem>.generate(
-            opts.length, (i) => RefItem(id: i + 1, descripcion: opts[i]));
+    List<RefItem> _fromStrings(List<String> opts) => List<RefItem>.generate(
+      opts.length,
+      (i) => RefItem(id: i + 1, descripcion: opts[i]),
+    );
 
     RefItem _placeholder() =>
         RefItem(id: 0, descripcion: '-- Seleccione una opción --');
 
     List<RefItem> _withPlaceholder(List<RefItem> list) {
-      final hasPH = list.any((e) =>
-          e.id == 0 ||
-          e.descripcion.trim().toLowerCase().contains('seleccione'));
+      final hasPH = list.any(
+        (e) =>
+            e.id == 0 ||
+            e.descripcion.trim().toLowerCase().contains('seleccione'),
+      );
       final copy = List<RefItem>.from(list);
       if (!hasPH) {
         copy.insert(0, _placeholder());
       } else {
-        final idx = copy.indexWhere((e) =>
-            e.id == 0 ||
-            e.descripcion.trim().toLowerCase().contains('seleccione'));
+        final idx = copy.indexWhere(
+          (e) =>
+              e.id == 0 ||
+              e.descripcion.trim().toLowerCase().contains('seleccione'),
+        );
         if (idx > 0) {
           final ph = copy.removeAt(idx);
           copy.insert(0, ph);
@@ -690,21 +707,28 @@ class _HomePageState extends State<HomePage> {
 
     try {
       final ambito = _withPlaceholder(await _tryLoad('ambito', _apiAmbito));
-      final categoria =
-          _withPlaceholder(await _tryLoad('categoria', _apiCategoria));
+      final categoria = _withPlaceholder(
+        await _tryLoad('categoria', _apiCategoria),
+      );
       final uso = _withPlaceholder(await _tryLoad('uso', _apiUso));
-      final componente =
-          _withPlaceholder(await _tryLoad('componente', _apiComponente));
-      final categoriaMp =
-          _withPlaceholder(await _tryLoad('categoriaMp', _apiCategoriaMp));
-      final proveedor =
-          _withPlaceholder(await _tryLoad('proveedor', _apiProveedor));
-      final unidad =
-          _withPlaceholder(await _tryLoad('unidad', _apiUnidadMedida));
-      final ensayo =
-          _withPlaceholder(await _tryLoad('ensayo', _apiEnsayoPrueba));
+      final componente = _withPlaceholder(
+        await _tryLoad('componente', _apiComponente),
+      );
+      final categoriaMp = _withPlaceholder(
+        await _tryLoad('categoriaMp', _apiCategoriaMp),
+      );
+      final proveedor = _withPlaceholder(
+        await _tryLoad('proveedor', _apiProveedor),
+      );
+      final unidad = _withPlaceholder(
+        await _tryLoad('unidad', _apiUnidadMedida),
+      );
+      final ensayo = _withPlaceholder(
+        await _tryLoad('ensayo', _apiEnsayoPrueba),
+      );
       final normaRefencial = _withPlaceholder(
-          await _tryLoad('normaRefencial', _apiNormaReferenciada));
+        await _tryLoad('normaRefencial', _apiNormaReferenciada),
+      );
 
       final estatus = _withPlaceholder(_fromStrings(kEstatusOptions));
 
@@ -910,9 +934,7 @@ class _HomePageState extends State<HomePage> {
               accountEmail: Text(_isAdmin ? 'Administrador' : 'Solo lectura'),
               currentAccountPicture: CircleAvatar(
                 child: Text(
-                  widget.userCode.isNotEmpty
-                      ? widget.userCode[0]
-                      : '?',
+                  widget.userCode.isNotEmpty ? widget.userCode[0] : '?',
                 ),
               ),
             ),
@@ -926,10 +948,8 @@ class _HomePageState extends State<HomePage> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => UsersPage(
-                        canEdit: true,
-                        userCode: widget.userCode,
-                      ),
+                      builder: (_) =>
+                          UsersPage(canEdit: true, userCode: widget.userCode),
                     ),
                   );
                 },
@@ -985,13 +1005,16 @@ class _HomePageState extends State<HomePage> {
               ListTile(
                 leading: const Icon(Icons.rule_folder),
                 title: const Text('Norma referenciada actualizada'),
-                onTap: () => openCrud('Norma referenciada', 'norma-referenciada'),
+                onTap: () =>
+                    openCrud('Norma referenciada', 'norma-referenciada'),
               ),
             ] else ...[
               const ListTile(
                 leading: Icon(Icons.lock_outline),
                 title: Text('Modo solo lectura'),
-                subtitle: Text('Solicita acceso a un administrador para editar'),
+                subtitle: Text(
+                  'Solicita acceso a un administrador para editar',
+                ),
               ),
             ],
           ],
@@ -1131,7 +1154,9 @@ class _HomePageState extends State<HomePage> {
                                       onEdit: _isAdmin
                                           ? (it) async {
                                               Navigator.pop(context);
-                                              await addOrUpdateMaterioteca(item: it);
+                                              await addOrUpdateMaterioteca(
+                                                item: it,
+                                              );
                                             }
                                           : null,
                                       onDelete: _isAdmin
@@ -1236,28 +1261,31 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
     anioCtrl = TextEditingController(text: it?.anio ?? '');
     requisitoCtrl = TextEditingController(text: it?.requisito ?? '');
     observacionesCtrl = TextEditingController(text: it?.observaciones ?? '');
-    aplicaCertificadoCtrl =
-        TextEditingController(text: it?.aplicaCertificado ?? '');
+    aplicaCertificadoCtrl = TextEditingController(
+      text: it?.aplicaCertificado ?? '',
+    );
     manualCtrl = TextEditingController(text: it?.manual ?? '');
     herramientasCtrl = TextEditingController(text: it?.herramientas ?? '');
-    normaDisponibleCtrl =
-        TextEditingController(text: it?.normaDisponible ?? '');
+    normaDisponibleCtrl = TextEditingController(
+      text: it?.normaDisponible ?? '',
+    );
     planControlCtrl = TextEditingController(text: it?.planControl ?? '');
     fechaCtrl = TextEditingController(text: it?.fecha ?? '');
-    requisitoFichaCtrl =
-        TextEditingController(text: it?.requisitoFicha ?? '');
+    requisitoFichaCtrl = TextEditingController(text: it?.requisitoFicha ?? '');
 
     ambitoSel = (it?.ambito ?? '').isNotEmpty ? it!.ambito : null;
     categoriaSel = (it?.categoria ?? '').isNotEmpty ? it!.categoria : null;
     usoSel = (it?.uso ?? '').isNotEmpty ? it!.uso : null;
     componenteSel = (it?.componente ?? '').isNotEmpty ? it!.componente : null;
-    categoriaMpSel =
-        (it?.categoriaMp ?? '').isNotEmpty ? it!.categoriaMp : null;
+    categoriaMpSel = (it?.categoriaMp ?? '').isNotEmpty
+        ? it!.categoriaMp
+        : null;
     proveedorSel = (it?.proveedor ?? '').isNotEmpty ? it!.proveedor : null;
     unidadSel = (it?.unidad ?? '').isNotEmpty ? it!.unidad : null;
     ensayoSel = (it?.ensayo ?? '').isNotEmpty ? it!.ensayo : null;
-    normaRefSel =
-        (it?.normaRefencial ?? '').isNotEmpty ? it!.normaRefencial : null;
+    normaRefSel = (it?.normaRefencial ?? '').isNotEmpty
+        ? it!.normaRefencial
+        : null;
     estatusSel = (it?.estatus ?? '').isNotEmpty ? it!.estatus : null;
 
     if (!_isCreating) {
@@ -1289,22 +1317,21 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
       InputDecoration(
         labelText: label,
         hintText: hint,
-        border:
-            OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 10,
+        ),
         suffixIcon: suffix,
       );
 
-  String? _safeValue(
-      String? value, List<DropdownMenuItem<String>> items) {
+  String? _safeValue(String? value, List<DropdownMenuItem<String>> items) {
     if (value == null) return null;
     return items.any((i) => i.value == value) ? value : null;
-    }
+  }
 
   List<DropdownMenuItem<String>> _itemsFromUnique(String key) {
-    final raw =
-        List<RefItem>.from(widget.catalogos[key] ?? const <RefItem>[]);
+    final raw = List<RefItem>.from(widget.catalogos[key] ?? const <RefItem>[]);
     final seen = <String>{};
     final dedup = <RefItem>[];
 
@@ -1313,19 +1340,25 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
       if (seen.add(k)) dedup.add(it);
     }
 
-    final hasPH = dedup.any((e) =>
-        e.id == 0 ||
-        e.descripcion.trim().toLowerCase().contains('seleccione'));
+    final hasPH = dedup.any(
+      (e) =>
+          e.id == 0 ||
+          e.descripcion.trim().toLowerCase().contains('seleccione'),
+    );
     if (!hasPH) {
       dedup.insert(
-          0, RefItem(id: 0, descripcion: '-- Seleccione una opción --'));
+        0,
+        RefItem(id: 0, descripcion: '-- Seleccione una opción --'),
+      );
     }
 
     return dedup
-        .map((e) => DropdownMenuItem<String>(
-              value: e.descripcion,
-              child: Text(e.descripcion, overflow: TextOverflow.ellipsis),
-            ))
+        .map(
+          (e) => DropdownMenuItem<String>(
+            value: e.descripcion,
+            child: Text(e.descripcion, overflow: TextOverflow.ellipsis),
+          ),
+        )
         .toList();
   }
 
@@ -1373,8 +1406,8 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
       final uri = Uri.parse(_nombreServiceUrl);
       final payload = {
         "It_Materiales": [
-          {"material": codigo}
-        ]
+          {"material": codigo},
+        ],
       };
       final r = await http.post(
         uri,
@@ -1392,8 +1425,7 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
           });
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content:
-                  Text('Código no encontrado en el servicio externo.'),
+              content: Text('Código no encontrado en el servicio externo.'),
             ),
           );
         } else {
@@ -1417,8 +1449,7 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
         });
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content:
-                Text('Error consultando servicio (${r.statusCode}).'),
+            content: Text('Error consultando servicio (${r.statusCode}).'),
           ),
         );
       }
@@ -1427,9 +1458,9 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
         _codeValid = false;
         nombreCtrl.text = '';
       });
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Fallo de red: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Fallo de red: $e')));
     } finally {
       if (mounted) {
         setState(() {
@@ -1449,8 +1480,9 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
         return Wrap(
           spacing: gap,
           runSpacing: gap,
-          children:
-              children.map((w) => SizedBox(width: colW, child: w)).toList(),
+          children: children
+              .map((w) => SizedBox(width: colW, child: w))
+              .toList(),
         );
       },
     );
@@ -1458,7 +1490,8 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
 
   @override
   Widget build(BuildContext context) {
-    final hasEmptyCatalog = widget.catalogos.isEmpty ||
+    final hasEmptyCatalog =
+        widget.catalogos.isEmpty ||
         widget.catalogos.values.any((l) => l.isEmpty);
 
     final ambitoItems = _itemsFromUnique('ambito');
@@ -1488,9 +1521,10 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
         return const Padding(
           padding: EdgeInsets.all(10.0),
           child: SizedBox(
-              width: 20,
-              height: 20,
-              child: CircularProgressIndicator(strokeWidth: 2)),
+            width: 20,
+            height: 20,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
         );
       }
       return IconButton(
@@ -1503,8 +1537,7 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
     String? _nombreHelper;
     if (_isCreating) {
       if (!_touchedCode) {
-        _nombreHelper =
-            'Se llenará automáticamente al validar el código.';
+        _nombreHelper = 'Se llenará automáticamente al validar el código.';
       } else if (_touchedCode && !_codeValid) {
         _nombreHelper = 'Código no válido / no encontrado.';
       } else if (_codeValid) {
@@ -1515,14 +1548,15 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
     }
 
     return AlertDialog(
-      insetPadding:
-          const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       contentPadding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
       titlePadding: const EdgeInsets.fromLTRB(16, 12, 8, 0),
       title: Row(
         children: [
-          Icon(_isCreating ? Icons.add_box : Icons.edit,
-              color: Colors.blueGrey),
+          Icon(
+            _isCreating ? Icons.add_box : Icons.edit,
+            color: Colors.blueGrey,
+          ),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -1572,20 +1606,19 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
                 buildGrid([
                   TextFormField(
                     controller: codigoCtrl,
-                    enabled:
-                        _isCreating,
+                    enabled: _isCreating,
                     decoration: _dec('Código', suffix: _codigoSuffix()),
                     onFieldSubmitted: (_) => _checkCodigoAndFillName(),
                     validator: (v) =>
-                        (v == null || v.trim().isEmpty)
-                            ? 'Requerido'
-                            : null,
+                        (v == null || v.trim().isEmpty) ? 'Requerido' : null,
                   ),
                   TextFormField(
                     controller: nombreCtrl,
                     readOnly: true,
-                    decoration: _dec('Nombre',
-                        hint: 'Autocompletado desde servicio'),
+                    decoration: _dec(
+                      'Nombre',
+                      hint: 'Autocompletado desde servicio',
+                    ),
                     validator: (v) {
                       if (v == null || v.trim().isEmpty) {
                         return 'Nombre no disponible. Valida el código.';
@@ -1604,8 +1637,7 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
                     onChanged: _fieldsEnabled
                         ? (v) => setState(() => ambitoSel = v)
                         : null,
-                    decoration:
-                        _dec('Ámbito', hint: 'Selecciona un ámbito'),
+                    decoration: _dec('Ámbito', hint: 'Selecciona un ámbito'),
                   ),
                   DropdownButtonFormField<String>(
                     isExpanded: true,
@@ -1614,8 +1646,10 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
                     onChanged: _fieldsEnabled
                         ? (v) => setState(() => categoriaSel = v)
                         : null,
-                    decoration: _dec('Categoría',
-                        hint: 'Selecciona una categoría'),
+                    decoration: _dec(
+                      'Categoría',
+                      hint: 'Selecciona una categoría',
+                    ),
                   ),
                   DropdownButtonFormField<String>(
                     isExpanded: true,
@@ -1624,8 +1658,7 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
                     onChanged: _fieldsEnabled
                         ? (v) => setState(() => usoSel = v)
                         : null,
-                    decoration:
-                        _dec('Uso', hint: 'Selecciona un uso'),
+                    decoration: _dec('Uso', hint: 'Selecciona un uso'),
                   ),
                   DropdownButtonFormField<String>(
                     isExpanded: true,
@@ -1634,8 +1667,10 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
                     onChanged: _fieldsEnabled
                         ? (v) => setState(() => componenteSel = v)
                         : null,
-                    decoration: _dec('Componente',
-                        hint: 'Selecciona un componente'),
+                    decoration: _dec(
+                      'Componente',
+                      hint: 'Selecciona un componente',
+                    ),
                   ),
                   DropdownButtonFormField<String>(
                     isExpanded: true,
@@ -1644,8 +1679,10 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
                     onChanged: _fieldsEnabled
                         ? (v) => setState(() => categoriaMpSel = v)
                         : null,
-                    decoration: _dec('Categoría MP',
-                        hint: 'Selecciona una categoría MP'),
+                    decoration: _dec(
+                      'Categoría MP',
+                      hint: 'Selecciona una categoría MP',
+                    ),
                   ),
                   DropdownButtonFormField<String>(
                     isExpanded: true,
@@ -1654,8 +1691,10 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
                     onChanged: _fieldsEnabled
                         ? (v) => setState(() => proveedorSel = v)
                         : null,
-                    decoration: _dec('Proveedor',
-                        hint: 'Selecciona un proveedor'),
+                    decoration: _dec(
+                      'Proveedor',
+                      hint: 'Selecciona un proveedor',
+                    ),
                   ),
                   DropdownButtonFormField<String>(
                     isExpanded: true,
@@ -1664,8 +1703,10 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
                     onChanged: _fieldsEnabled
                         ? (v) => setState(() => unidadSel = v)
                         : null,
-                    decoration: _dec('Unidad de medida',
-                        hint: 'Selecciona una unidad'),
+                    decoration: _dec(
+                      'Unidad de medida',
+                      hint: 'Selecciona una unidad',
+                    ),
                   ),
                   DropdownButtonFormField<String>(
                     isExpanded: true,
@@ -1674,8 +1715,7 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
                     onChanged: _fieldsEnabled
                         ? (v) => setState(() => estatusSel = v)
                         : null,
-                    decoration: _dec('Estatus',
-                        hint: 'Selecciona un estatus'),
+                    decoration: _dec('Estatus', hint: 'Selecciona un estatus'),
                   ),
                 ]),
 
@@ -1693,8 +1733,10 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
                     onChanged: _fieldsEnabled
                         ? (v) => setState(() => ensayoSel = v)
                         : null,
-                    decoration: _dec('Ensayo prueba',
-                        hint: 'Selecciona un ensayo'),
+                    decoration: _dec(
+                      'Ensayo prueba',
+                      hint: 'Selecciona un ensayo',
+                    ),
                   ),
                   DropdownButtonFormField<String>(
                     isExpanded: true,
@@ -1703,8 +1745,10 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
                     onChanged: _fieldsEnabled
                         ? (v) => setState(() => normaRefSel = v)
                         : null,
-                    decoration: _dec('Norma referenciada actualizada',
-                        hint: 'Selecciona una norma'),
+                    decoration: _dec(
+                      'Norma referenciada actualizada',
+                      hint: 'Selecciona una norma',
+                    ),
                   ),
                   TextFormField(
                     controller: umbCtrl,
@@ -1713,56 +1757,66 @@ class _MateriotecaFormState extends State<MateriotecaForm> {
                   ),
                 ]),
 
-                _sectionTitle('Detalles Técnicos',
-                    icon: Icons.description),
+                _sectionTitle('Detalles Técnicos', icon: Icons.description),
                 buildGrid([
                   TextFormField(
-                      controller: composicionCtrl,
-                      enabled: _fieldsEnabled,
-                      decoration: _dec('Composición')),
+                    controller: composicionCtrl,
+                    enabled: _fieldsEnabled,
+                    decoration: _dec('Composición'),
+                  ),
                   TextFormField(
-                      controller: anioCtrl,
-                      enabled: _fieldsEnabled,
-                      decoration: _dec('Año'),
-                      keyboardType: TextInputType.number),
+                    controller: anioCtrl,
+                    enabled: _fieldsEnabled,
+                    decoration: _dec('Año'),
+                    keyboardType: TextInputType.number,
+                  ),
                   TextFormField(
-                      controller: requisitoCtrl,
-                      enabled: _fieldsEnabled,
-                      decoration: _dec('Requisito'),
-                      maxLines: 2),
+                    controller: requisitoCtrl,
+                    enabled: _fieldsEnabled,
+                    decoration: _dec('Requisito'),
+                    maxLines: 2,
+                  ),
                   TextFormField(
-                      controller: observacionesCtrl,
-                      enabled: _fieldsEnabled,
-                      decoration: _dec('Observaciones'),
-                      maxLines: 2),
+                    controller: observacionesCtrl,
+                    enabled: _fieldsEnabled,
+                    decoration: _dec('Observaciones'),
+                    maxLines: 2,
+                  ),
                   TextFormField(
-                      controller: aplicaCertificadoCtrl,
-                      enabled: _fieldsEnabled,
-                      decoration: _dec('Aplica Certificado')),
+                    controller: aplicaCertificadoCtrl,
+                    enabled: _fieldsEnabled,
+                    decoration: _dec('Aplica Certificado'),
+                  ),
                   TextFormField(
-                      controller: manualCtrl,
-                      enabled: _fieldsEnabled,
-                      decoration: _dec('Manual')),
+                    controller: manualCtrl,
+                    enabled: _fieldsEnabled,
+                    decoration: _dec('Manual'),
+                  ),
                   TextFormField(
-                      controller: herramientasCtrl,
-                      enabled: _fieldsEnabled,
-                      decoration: _dec('Herramientas')),
+                    controller: herramientasCtrl,
+                    enabled: _fieldsEnabled,
+                    decoration: _dec('Herramientas'),
+                  ),
                   TextFormField(
-                      controller: normaDisponibleCtrl,
-                      enabled: _fieldsEnabled,
-                      decoration: _dec('Norma Disponible')),
+                    controller: normaDisponibleCtrl,
+                    enabled: _fieldsEnabled,
+                    decoration: _dec('Norma Disponible'),
+                  ),
                   TextFormField(
-                      controller: planControlCtrl,
-                      enabled: _fieldsEnabled,
-                      decoration: _dec('Plan de Control')),
+                    controller: planControlCtrl,
+                    enabled: _fieldsEnabled,
+                    decoration: _dec('Plan de Control'),
+                  ),
                   TextFormField(
-                      controller: fechaCtrl,
-                      enabled: _fieldsEnabled,
-                      decoration: _dec('Fecha (YYYY-MM-DD)')),
+                    controller: fechaCtrl,
+                    enabled: _fieldsEnabled,
+                    decoration: _dec('Fecha (YYYY-MM-DD)'),
+                  ),
                   TextFormField(
-                      controller: requisitoFichaCtrl,
-                      enabled: _fieldsEnabled,
-                      decoration: _dec('Requisito Ficha')),
+                    controller: requisitoFichaCtrl,
+                    enabled: _fieldsEnabled,
+                    decoration: _dec('Requisito Ficha'),
+                  ),
                 ]),
 
                 Align(
